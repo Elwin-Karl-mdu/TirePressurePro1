@@ -7,13 +7,16 @@ R_air = 287.05;          % Specific gas constant [J/(kg*K)]
 p_atm = 101325;          % Atmospheric pressure [Pa]
 
 %% Tire parameters
-V_tire = 0.03452;          % Internal tire volume [m^3]
+V_tire = 0.03452;        % Internal tire volume [m^3]
 T_tire = 20 + 273.15;    % Internal temperature [K]
 T_hot = 40 + 273.15;     % Increased temperature [K]
 t_temp = 100;           % Temperature change time [s]
 
 %% Pressure parameters
-p_initial = 2.4e5;       % Initial gauge pressure [Pa]
+p_initial_FL = 2.4e5;    % Initial gauge pressure/Tire [Pa]
+p_initial_FR = 2.6e5;
+p_initial_RL = 2.9e5;
+p_initial_RR = 3.2e5;       
 p_ref = 2.9e5;           % Reference gauge pressure [Pa]
 p_tolerance = 0.05e5;    % Pressure tolerance [Pa]
 
@@ -46,7 +49,11 @@ K_tire = R_air*T_tire/V_tire;
 num_G3 = K_tire;
 den_G3 = [1 0];
 
-m_initial = (p_initial+p_atm)*V_tire/(R_air*T_tire);
+m_initial_FL = (p_initial_FL + p_atm)*V_tire/(R_air*T_tire); %Ideal gas law
+m_initial_FR = (p_initial_FR + p_atm)*V_tire/(R_air*T_tire);
+m_initial_RL = (p_initial_RL + p_atm)*V_tire/(R_air*T_tire);
+m_initial_RR = (p_initial_RR + p_atm)*V_tire/(R_air*T_tire);
+
 %% Air flow parameters
 critical_ratio = 0.528;
 
@@ -80,6 +87,14 @@ m_dot_leak = 2e-5;   % Leakage mass flow [kg/s]
 %% Temperature compensation parameters
 T_ref = 20 + 273.15;    % Reference temperature [K]
 K_temp_comp = (p_ref + p_atm)/T_ref;
+
+%% Temperature sensor
+tau_temperature = 5;   % Time constant [s]
+
+A_temp = -1/tau_temperature;
+B_temp = 1/tau_temperature;
+C_temp = 1;
+D_temp = 0;
 
 %% Simulation parameters
 t_sim = 100;             % Simulation time [s]
